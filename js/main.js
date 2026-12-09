@@ -226,107 +226,140 @@
     });
   }
 
-  /* ---- Блок 3: стол с проектами ---- */
-  var desk = document.getElementById('case');
-  if (desk) {
-    var objs = Array.prototype.slice.call(desk.querySelectorAll('.obj'));
-    var stage = document.getElementById('deskStage');
+  /* ---- Блок 3: проекты как рабочий стол ---- */
+  var os = document.getElementById('case');
+  if (os) {
     var narrow = window.matchMedia('(max-width: 900px), (max-aspect-ratio: 23/20)');
+    var apps = Array.prototype.slice.call(os.querySelectorAll('.app'));
+    apps.forEach(function (a, i) { a.style.setProperty('--d', i); });
 
+    // появление
     if ('IntersectionObserver' in window && !reduceMotion) {
-      var deskObserver = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { desk.classList.add('in'); deskObserver.disconnect(); }
-      }, { threshold: 0.12 });
-      deskObserver.observe(desk);
-      // на телефоне предметы появляются по одному при прокрутке
-      var objObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-seen'); objObserver.unobserve(e.target); } });
-      }, { threshold: 0.25 });
-      objs.forEach(function (o) { objObserver.observe(o); });
+      var osObserver = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { os.classList.add('in'); osObserver.disconnect(); }
+      }, { threshold: 0.2 });
+      osObserver.observe(os);
     } else {
-      desk.classList.add('in');
-      objs.forEach(function (o) { o.classList.add('is-seen'); });
+      os.classList.add('in');
     }
 
-    // предметы чуть смещаются за курсором, сам стол стоит на месте
-    if (stage && !reduceMotion) {
-      stage.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse' || narrow.matches) return;
-        var r = stage.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        objs.forEach(function (o, i) {
-          var k = 0.6 + (i % 3) * 0.25;
-          o.style.setProperty('--tx', (x * 10 * k).toFixed(1) + 'px');
-        });
-      });
-      stage.addEventListener('pointerleave', function () {
-        objs.forEach(function (o) { o.style.removeProperty('--tx'); });
-      });
-    }
+    // часы по Москве
+    var clock = document.getElementById('osClock');
+    var tick = function () {
+      if (!clock) return;
+      var now = new Date();
+      var day = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', weekday: 'short', day: 'numeric', month: 'short' }).format(now);
+      var time = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' }).format(now);
+      day = day.replace(/,/g, '').replace(/^./, function (c) { return c.toUpperCase(); });
+      clock.textContent = narrow.matches ? time : day + '  ' + time;
+    };
+    tick();
+    setInterval(tick, 15000);
+    narrow.addEventListener('change', tick);
 
-    // планшет Гардена: «до/после» идёт за курсором, на телефоне качается сам
-    var ba = desk.querySelector('.tablet__screen');
-    if (ba) {
-      ba.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        var r = ba.getBoundingClientRect();
-        ba.style.setProperty('--pos', Math.min(96, Math.max(4, (e.clientX - r.left) / r.width * 100)).toFixed(1) + '%');
-      });
-      if (!reduceMotion) {
-        var t0 = null, swayOn = false;
-        var sway = function (ts) {
-          if (!swayOn) return;
-          if (t0 === null) t0 = ts;
-          ba.style.setProperty('--pos', (50 + Math.sin((ts - t0) / 1400) * 30).toFixed(1) + '%');
-          requestAnimationFrame(sway);
-        };
-        if ('IntersectionObserver' in window) {
-          new IntersectionObserver(function (entries) {
-            var vis = entries[0].isIntersecting && narrow.matches;
-            if (vis && !swayOn) { swayOn = true; t0 = null; requestAnimationFrame(sway); } else if (!vis) swayOn = false;
-          }, { threshold: 0.4 }).observe(ba);
-        }
-      }
-    }
+    // подсказка уходит после первого открытия
+    var toast = document.getElementById('osToast');
+    var hideToast = function () { if (toast) toast.classList.add('is-hidden'); };
 
-    // раскрытие кейса
+    // перетаскивание папок на десктопе
+    var justDragged = false;
+    apps.forEach(function (app) {
+      var sx = 0, sy = 0, ox = 0, oy = 0, moved = false, active = false;
+      app.addEventListener('pointerdown', function (e) {
+        if (narrow.matches || e.button !== 0) return;
+        active = true; moved = false;
+        sx = e.clientX; sy = e.clientY;
+        ox = parseFloat(app.style.getPropertyValue('--dx')) || 0;
+        oy = parseFloat(app.style.getPropertyValue('--dy')) || 0;
+        app.setPointerCapture(e.pointerId);
+      });
+      app.addEventListener('pointermove', function (e) {
+        if (!active) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+        moved = true;
+        app.classList.add('is-dragging');
+        // не даём утащить папку за край рабочего стола
+        var desk = os.querySelector('.os__desk').getBoundingClientRect();
+        var r = app.getBoundingClientRect();
+        var nx = ox + dx, ny = oy + dy;
+        var curX = parseFloat(app.style.getPropertyValue('--dx')) || 0, curY = parseFloat(app.style.getPropertyValue('--dy')) || 0;
+        var left = r.left - curX + nx, top = r.top - curY + ny;
+        if (left < desk.left - 20) nx += desk.left - 20 - left;
+        if (left + r.width > desk.right + 20) nx -= left + r.width - desk.right - 20;
+        if (top < desk.top - 30) ny += desk.top - 30 - top;
+        if (top + r.height > desk.bottom + 40) ny -= top + r.height - desk.bottom - 40;
+        app.style.setProperty('--dx', nx + 'px');
+        app.style.setProperty('--dy', ny + 'px');
+      });
+      var end = function () {
+        if (!active) return;
+        active = false;
+        app.classList.remove('is-dragging');
+        if (moved) { justDragged = true; hideToast(); setTimeout(function () { justDragged = false; }, 0); }
+      };
+      app.addEventListener('pointerup', end);
+      app.addEventListener('pointercancel', end);
+    });
+
+    // окно кейса
+    var NAMES = { greenrock: 'ГРИН РОК — кейс', mestno: 'Местно — кейс', garden: 'Гарден — кейс', xii: 'XII — кейс', calc: 'Калькулятор — кейс', notes: 'Заметки — План проекта', max: 'MAX' };
     var sheet = document.getElementById('sheet');
     var sheetBody = document.getElementById('sheetBody');
     var sheetPanel = sheet ? sheet.querySelector('.sheet__panel') : null;
+    var sheetName = document.getElementById('sheetName');
     var sheetFrom = null;
     var closeSheet = function () {
       if (!sheet || sheet.hidden) return;
       sheet.classList.remove('is-open');
       document.documentElement.classList.remove('sheet-open');
       document.removeEventListener('keydown', sheetKeys);
-      setTimeout(function () { sheet.hidden = true; sheetBody.textContent = ''; }, reduceMotion ? 0 : 600);
-      if (sheetFrom) sheetFrom.focus();
+      setTimeout(function () { sheet.hidden = true; sheetBody.textContent = ''; }, reduceMotion ? 0 : 500);
+      if (sheetFrom) sheetFrom.focus({ preventScroll: true });
     };
     var sheetKeys = function (e) {
       if (e.key === 'Escape') { e.preventDefault(); closeSheet(); return; }
       if (e.key !== 'Tab') return;
-      var items = Array.prototype.slice.call(sheet.querySelectorAll('a[href], button:not([disabled])'));
+      var items = Array.prototype.slice.call(sheet.querySelectorAll('a[href], button:not([disabled]), input')).filter(function (el) { return el.offsetParent !== null; });
       if (!items.length) return;
       var first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
-    var openSheet = function (obj) {
-      var tpl = document.getElementById('case-' + obj.getAttribute('data-case'));
+    var openSheet = function (from) {
+      var id = from.getAttribute('data-case');
+      var tpl = document.getElementById('case-' + id);
       if (!sheet || !tpl) return;
-      sheetFrom = obj;
+      hideToast();
+      apps.forEach(function (a) { a.classList.toggle('is-picked', a === from); });
+      sheetFrom = from;
       sheetBody.textContent = '';
       sheetBody.appendChild(tpl.content.cloneNode(true));
-      Array.prototype.forEach.call(sheetBody.querySelectorAll('video'), function (v) { if (!reduceMotion) { var pv = v.play(); if (pv && pv.catch) pv.catch(function () {}); } });
+      sheet.setAttribute('data-kind', id);
+      if (sheetName) sheetName.textContent = NAMES[id] || '';
+      var today = sheetBody.querySelector('[data-today]');
+      if (today) today.textContent = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
       sheet.hidden = false;
       sheetPanel.scrollTop = 0;
       document.documentElement.classList.add('sheet-open');
       requestAnimationFrame(function () { requestAnimationFrame(function () { sheet.classList.add('is-open'); }); });
       sheetPanel.focus({ preventScroll: true });
       document.addEventListener('keydown', sheetKeys);
+      Array.prototype.forEach.call(sheetBody.querySelectorAll('video'), function (v) { if (!reduceMotion) { var pv = v.play(); if (pv && pv.catch) pv.catch(function () {}); } });
     };
-    objs.forEach(function (o) { o.addEventListener('click', function () { openSheet(o); }); });
-    if (sheet) Array.prototype.forEach.call(sheet.querySelectorAll('[data-close]'), function (el) { el.addEventListener('click', closeSheet); });
+    Array.prototype.forEach.call(os.querySelectorAll('[data-case]'), function (el) {
+      el.addEventListener('click', function () { if (!justDragged) openSheet(el); });
+    });
+    if (sheet) {
+      Array.prototype.forEach.call(sheet.querySelectorAll('[data-close]'), function (el) { el.addEventListener('click', closeSheet); });
+      // «Скопировать номер» в окне MAX
+      sheet.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-copy]');
+        if (!b) return;
+        var done = function () { b.textContent = 'Номер скопирован'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute('data-copy')).then(done, function () {});
+      });
+    }
   }
 
   /* ---- Плавный переход к следующему блоку ---- */

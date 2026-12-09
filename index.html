@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#DCE6F6">
 <link rel="preload" href="assets/fonts/Manrope-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/hero-poster-v2.jpg" as="image">
-<link rel="stylesheet" href="css/styles.css?v=45">
+<link rel="stylesheet" href="css/styles.css?v=48">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -261,79 +261,70 @@
       </li>
     </ol>
   </section>
-  <section class="desk" id="case" aria-labelledby="deskTitle" tabindex="-1">
-    <div class="desk__head">
-      <p class="desk__cap"><svg class="spark" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14M0 7h14M2.05 2.05l9.9 9.9M11.95 2.05l-9.9 9.9" stroke="currentColor" stroke-width="1.2"/></svg>Последние проекты</p>
-      <p class="desk__cap desk__cap--dim">( 01—05 )</p>
-    </div>
-    <div class="desk__intro">
-      <h2 class="desk__title" id="deskTitle">Сайты, приложения <span>и&nbsp;цифровые продукты</span></h2>
-      <div class="desk__lead">
-        <p>Проекты с&nbsp;разными задачами: от&nbsp;сайта и&nbsp;мобильного приложения до&nbsp;интерфейсов рабочих инструментов.</p>
-        <p class="desk__hint"><i aria-hidden="true"></i>Возьмите предмет со&nbsp;стола, чтобы открыть кейс</p>
+  <section class="os" id="case" aria-labelledby="osTitle" tabindex="-1">
+    <div class="os__wall" aria-hidden="true"></div>
+
+    <div class="os__bar">
+      <div class="os__bar-l">
+        <svg class="os__logo" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0v14M0 7h14M2.05 2.05l9.9 9.9M11.95 2.05l-9.9 9.9" stroke="currentColor" stroke-width="1.3"/></svg>
+        <b>Марина Солопова</b>
+        <span class="os__menu">Проекты</span><span class="os__menu">Файл</span><span class="os__menu">Вид</span><span class="os__menu">Окно</span>
+      </div>
+      <div class="os__bar-r">
+        <svg class="os__sig" width="18" height="12" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+        <time class="os__clock" id="osClock" aria-label="Время в Москве"></time>
       </div>
     </div>
 
-    <div class="desk__stage" id="deskStage">
-      <div class="desk__surface" aria-hidden="true"></div>
-      <span class="deco deco--pencil" aria-hidden="true"></span>
-      <span class="deco deco--clip" aria-hidden="true"></span>
-      <span class="deco deco--confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="os__intro">
+      <p class="os__cap">( 01—05 )</p>
+      <h2 class="os__title" id="osTitle">Последние проекты</h2>
+      <p class="os__sub">Сайты, приложения и&nbsp;цифровые продукты</p>
+    </div>
 
-      <button type="button" class="obj obj--folder" data-case="greenrock" style="--d:0; --r:-7deg">
-        <span class="obj__body">
-          <span class="folder__tab"></span>
-          <span class="folder__cover">
-            <svg class="folder__mark" viewBox="0 0 300 300" aria-hidden="true"><path fill="currentColor" d="M129.508 158.5V129H149.424V133.678H134.667V158.5H129.508ZM154.615 158.5V129H166.285C169.725 129 172.459 129.898 174.489 131.697C176.519 133.495 177.533 135.911 177.533 138.945C177.533 142.12 176.406 144.592 174.15 146.362C171.924 148.132 169.104 149.017 165.694 149.017H159.816V158.5H154.615ZM159.816 144.34H165.863C167.808 144.34 169.358 143.848 170.514 142.864C171.67 141.881 172.248 140.589 172.248 138.987C172.248 137.302 171.67 136.009 170.514 135.11C169.386 134.183 167.836 133.72 165.863 133.72H159.816V144.34ZM182.86 158.5V129H187.977V150.534L202.945 129H207.808V158.5H202.692V137.007L187.765 158.5H182.86ZM215.482 158.5V129H220.684V141.263H234.807V129H240.008V158.5H234.807V146.067H220.684V158.5H215.482Z"/><path fill="currentColor" d="M128.016 195.493V166.005H139.636C143.061 166.005 145.784 166.904 147.804 168.701C149.825 170.498 150.836 172.914 150.836 175.947C150.836 179.12 149.713 181.591 147.467 183.361C145.25 185.13 142.443 186.015 139.047 186.015H133.194V195.493H128.016ZM133.194 181.339H139.215C141.152 181.339 142.696 180.847 143.846 179.864C144.997 178.881 145.573 177.589 145.573 175.989C145.573 174.304 144.997 173.012 143.846 172.113C142.724 171.186 141.18 170.723 139.215 170.723H133.194V181.339ZM181.276 191.533C178.357 194.51 174.665 195.999 170.202 195.999C165.739 195.999 162.062 194.524 159.171 191.575C156.28 188.627 154.834 185.018 154.834 180.749C154.834 176.536 156.294 172.941 159.213 169.965C162.132 166.988 165.823 165.499 170.287 165.499C174.749 165.499 178.427 166.974 181.318 169.923C184.209 172.871 185.654 176.48 185.654 180.749C185.654 184.962 184.195 188.556 181.276 191.533ZM163.087 188.205C164.995 190.228 167.396 191.238 170.287 191.238C173.178 191.238 175.549 190.228 177.402 188.205C179.283 186.184 180.223 183.698 180.223 180.749C180.223 177.828 179.269 175.357 177.36 173.335C175.479 171.285 173.094 170.259 170.202 170.259C167.311 170.259 164.925 171.27 163.044 173.293C161.192 175.314 160.266 177.8 160.266 180.749C160.266 183.67 161.206 186.155 163.087 188.205ZM191.911 195.493V166.005H197.09V180.833L211.111 166.005H217.468L205.216 178.685L218.016 195.493H211.742L201.68 182.223L197.09 186.942V195.493H191.911Z"/><path fill="currentColor" d="M32.5156 29.499H171.907L261.516 113.741H116.435V276.499L32.5156 200.436V29.499Z"/></svg>
-            <span class="folder__line">Сайт ландшафтной компании</span>
-            <span class="folder__foot"><span>Сайт · Мерч · Презентации · Печать</span><span>2026</span></span>
-          </span>
-          <span class="folder__page"></span>
-        </span>
-        <span class="obj__tag">ГРИН РОК<small>сайт ландшафтной компании</small></span>
+    <div class="os__desk" id="osDesk">
+      <button type="button" class="app" data-case="greenrock" style="--x:50%; --y:2%; --r:-2deg">
+        <span class="app__thumb"><img src="assets/img/os/greenrock.jpg" width="520" height="346" alt="" decoding="async"></span>
+        <span class="app__name">ГРИН РОК</span><span class="app__kind">сайт ландшафтной компании</span>
       </button>
-
-      <button type="button" class="obj obj--phone" data-case="mestno" style="--d:1; --r:7deg">
-        <span class="obj__body">
-          <span class="phone__screen"><img src="assets/img/projects/mestno-screen-v2.jpg" width="923" height="2000" alt="" loading="lazy" decoding="async"></span>
-        </span>
-        <span class="obj__tag">Местно<small>мобильное приложение</small></span>
+      <button type="button" class="app" data-case="mestno" style="--x:57%; --y:50%; --r:2deg">
+        <span class="app__thumb"><img src="assets/img/os/mestno.jpg" width="520" height="406" alt="" decoding="async"></span>
+        <span class="app__name">Местно</span><span class="app__kind">мобильное приложение</span>
       </button>
-
-      <button type="button" class="obj obj--tablet" data-case="garden" style="--d:2; --r:-3deg">
-        <span class="obj__body">
-          <span class="tablet__screen" style="--pos:50%">
-            <img class="ba ba--before" src="assets/img/projects/garden-before.jpg" width="1200" height="670" alt="" loading="lazy" decoding="async">
-            <img class="ba ba--after" src="assets/img/projects/garden-after.jpg" width="1200" height="670" alt="" loading="lazy" decoding="async">
-            <span class="ba__line"><span>↔</span></span>
-            <span class="ba__cap ba__cap--l">после</span><span class="ba__cap ba__cap--r">до</span>
-          </span>
-        </span>
-        <span class="obj__tag">Гарден<small>цифровой сервис</small></span>
+      <button type="button" class="app" data-case="garden" style="--x:76%; --y:22%; --r:-1deg">
+        <span class="app__thumb"><img src="assets/img/os/garden.jpg" width="520" height="274" alt="" decoding="async"></span>
+        <span class="app__name">Гарден</span><span class="app__kind">цифровой сервис</span>
       </button>
-
-      <button type="button" class="obj obj--envelope" data-case="xii" style="--d:3; --r:5deg">
-        <span class="obj__body">
-          <span class="env__card"><img src="assets/img/projects/xii-site.jpg" width="800" height="500" alt="" loading="lazy" decoding="async"></span>
-          <span class="env__back"></span>
-          <span class="env__front"><span class="env__seal">XII</span><span class="env__to">здесь и&nbsp;сейчас</span></span>
-        </span>
-        <span class="obj__tag">XII<small>сайт агентства праздников</small></span>
+      <button type="button" class="app" data-case="xii" style="--x:31%; --y:48%; --r:1.5deg">
+        <span class="app__thumb"><img src="assets/img/os/xii.jpg" width="520" height="272" alt="" decoding="async"></span>
+        <span class="app__name">XII</span><span class="app__kind">сайт агентства праздников</span>
       </button>
-
-      <button type="button" class="obj obj--calc" data-case="calc" style="--d:4; --r:-11deg">
-        <span class="obj__body">
-          <span class="calc__display"><small>ваша реальная ставка</small>2&nbsp;531 <em>₽/час</em></span>
-          <span class="calc__keys"><i class="calc__k">C</i><i class="calc__k">±</i><i class="calc__k">%</i><i class="calc__k calc__op">÷</i><i class="calc__k">7</i><i class="calc__k">8</i><i class="calc__k">9</i><i class="calc__k calc__op">×</i><i class="calc__k">4</i><i class="calc__k">5</i><i class="calc__k">6</i><i class="calc__k calc__op">−</i><i class="calc__k">1</i><i class="calc__k">2</i><i class="calc__k">3</i><i class="calc__k calc__op">+</i><i class="calc__k calc__zero">0</i><i class="calc__k">.</i><i class="calc__k calc__eq">=</i></span>
-        </span>
-        <span class="obj__tag">Калькулятор<small>инструмент для фрилансеров</small></span>
+      <button type="button" class="app" data-case="calc" style="--x:7%; --y:46%; --r:-2deg">
+        <span class="app__thumb"><img src="assets/img/os/calc.jpg" width="520" height="266" alt="" decoding="async"></span>
+        <span class="app__name">Калькулятор</span><span class="app__kind">инструмент для фрилансеров</span>
       </button>
     </div>
+
+    <div class="os__toast" id="osToast" role="status">
+      <span class="os__toast-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M2 5.5h12v8H2zM2 5.5l1.5-3h4l1.5 3"/></svg></span>
+      <p><b>Подсказка</b><span class="os__toast-d">Перетащите папку или откройте её&nbsp;— внутри кейс</span><span class="os__toast-m">Нажмите на&nbsp;приложение&nbsp;— внутри кейс</span></p>
+    </div>
+
+    <nav class="dock" aria-label="Контакты">
+      <a class="dock__i" href="https://t.me/mariinasolopova" target="_blank" rel="noreferrer"><span class="dock__ic dock__ic--tg"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.7 4.3 2.9 11.2c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.7 5.3c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.2-.5-1.8-1.4-1.4ZM8.4 13.8l9.6-6.1c.5-.3.9-.1.5.2l-8.2 7.4-.3 3.4-1.6-4.9Z"/></svg></span><em>Telegram</em></a>
+      <a class="dock__i" href="https://www.behance.net/6a859fee" target="_blank" rel="noreferrer"><span class="dock__ic dock__ic--be"><b>Bē</b></span><em>Behance</em></a>
+      <a class="dock__i" href="https://www.instagram.com/mariinasolopova/" target="_blank" rel="noreferrer"><span class="dock__ic dock__ic--ig"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><em>Instagram</em></a>
+      <a class="dock__i" href="mailto:solopova.m2303@gmail.com"><span class="dock__ic dock__ic--mail"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg></span><em>Почта</em></a>
+      <button type="button" class="dock__i" data-case="max"><span class="dock__ic dock__ic--max"><b>max</b></span><em>MAX</em></button>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button type="button" class="dock__i" data-case="notes"><span class="dock__ic dock__ic--notes"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M7 9h10M7 13h10M7 17h6"/></svg></span><em>Заметки</em></button>
+    </nav>
 
     <!-- Раскрытый кейс -->
     <div class="sheet" id="sheet" hidden>
       <div class="sheet__backdrop" data-close></div>
       <div class="sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+        <div class="sheet__bar"><span class="sheet__dots"><button type="button" class="sheet__dot sheet__dot--r" data-close aria-label="Закрыть окно"></button><i class="sheet__dot sheet__dot--y"></i><i class="sheet__dot sheet__dot--g"></i></span><span class="sheet__name" id="sheetName"></span></div>
         <button type="button" class="sheet__close" data-close aria-label="Закрыть кейс">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
         </button>
@@ -421,8 +412,65 @@
       <footer class="cs__foot"><ul class="cs__tags"><li>Логика</li><li>Интерфейс</li><li>Прототипирование</li><li>Сборка</li></ul></footer>
       </div>
     </template>
+    <template id="case-notes">
+      <div class="pnote">
+        <p class="pnote__date" data-today>Сегодня</p>
+        <h3 class="pnote__title" id="sheetTitle">План проекта</h3>
+        <p class="pnote__lead">Так обычно идёт работа над сайтом&nbsp;— от&nbsp;первого разговора до&nbsp;запуска. Отмечайте пункты, это ваш список.</p>
+        <section class="pnote__group"><h4>01&nbsp;/ Погружение</h4><ul>
+          <li><label><input type="checkbox" checked> Созвониться и&nbsp;разобраться в&nbsp;задаче</label></li>
+          <li><label><input type="checkbox" checked> Собрать материалы компании: сайт, презентации, фото</label></li>
+          <li><label><input type="checkbox" checked> Понять, какой результат нужен бизнесу</label></li>
+          <li><label><input type="checkbox"> Зафиксировать этап, сроки и&nbsp;стоимость</label></li>
+        </ul></section>
+        <section class="pnote__group"><h4>02&nbsp;/ Исследование</h4><ul>
+          <li><label><input type="checkbox" checked> Разобрать 10–15 конкурентов</label></li>
+          <li><label><input type="checkbox"> Понять аудиторию и&nbsp;критерии выбора</label></li>
+          <li><label><input type="checkbox"> Собрать вопросы и&nbsp;возражения клиентов</label></li>
+          <li><label><input type="checkbox"> Сформулировать выводы и&nbsp;рекомендации</label></li>
+        </ul></section>
+        <section class="pnote__group"><h4>03&nbsp;/ Структура и&nbsp;тексты</h4><ul>
+          <li><label><input type="checkbox"> Выстроить логику страницы</label></li>
+          <li><label><input type="checkbox"> Найти оффер и&nbsp;главные аргументы</label></li>
+          <li><label><input type="checkbox"> Написать тексты блоков</label></li>
+          <li><label><input type="checkbox"> Собрать интерактивный прототип</label></li>
+        </ul></section>
+        <section class="pnote__group"><h4>04&nbsp;/ Дизайн</h4><ul>
+          <li><label><input type="checkbox"> Найти визуальную концепцию</label></li>
+          <li><label><input type="checkbox"> Нарисовать ключевые экраны</label></li>
+          <li><label><input type="checkbox"> Сделать мобильные версии</label></li>
+          <li><label><input type="checkbox"> Собрать компоненты и&nbsp;правила графики</label></li>
+        </ul></section>
+        <section class="pnote__group"><h4>05&nbsp;/ Разработка</h4><ul>
+          <li><label><input type="checkbox"> Собрать сайт или передать разработчикам</label></li>
+          <li><label><input type="checkbox"> Проверить адаптив на&nbsp;телефонах и&nbsp;планшетах</label></li>
+          <li><label><input type="checkbox"> Пройти основные сценарии: заявка, звонок, переходы</label></li>
+          <li><label><input type="checkbox"> Подключить аналитику и&nbsp;проверить скорость</label></li>
+        </ul></section>
+        <section class="pnote__group"><h4>06&nbsp;/ Запуск</h4><ul>
+          <li><label><input type="checkbox"> Опубликовать сайт</label></li>
+          <li><label><input type="checkbox"> Передать доступы и&nbsp;исходные файлы</label></li>
+          <li><label><input type="checkbox"> Отпраздновать запуск 🥂</label></li>
+        </ul></section>
+        <p class="pnote__foot">Можно начать с&nbsp;любого этапа&nbsp;— например, только с&nbsp;исследования.</p>
+        <a class="btn" href="https://t.me/mariinasolopova" target="_blank" rel="noreferrer">Обсудить проект<svg class="arr" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </template>
+
+    <template id="case-max">
+      <div class="maxcard">
+        <span class="dock__ic dock__ic--max maxcard__ic" aria-hidden="true"><b>max</b></span>
+        <h3 class="maxcard__title" id="sheetTitle">Напишите мне в&nbsp;MAX</h3>
+        <p class="maxcard__text">Найдите меня в&nbsp;MAX по&nbsp;номеру телефона:</p>
+        <p class="maxcard__phone">+7&nbsp;953&nbsp;438-91-51</p>
+        <div class="maxcard__actions">
+          <button type="button" class="btn" data-copy="+79534389151">Скопировать номер</button>
+          <a class="link" href="tel:+79534389151">Позвонить</a>
+        </div>
+      </div>
+    </template>
   </section>
 </main>
 
-<script src="js/main.js?v=23"></script></body>
+<script src="js/main.js?v=24"></script></body>
 </html>
